@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07090c" />
     <title>ScrollMorph — GPU Pixel Transition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ctext y=%2726%27 font-size=%2730%27 fill=%27%23dcff61%27%3E✳%3C/text%3E%3C/svg%3E" />
     
     <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -27,10 +28,15 @@
       .pixel-label{position:absolute;top:122px;left:5vw;z-index:8;color:#c9f77b;font:10px 'DM Mono',monospace;letter-spacing:.13em}
       .center-copy h1{display:block!important;font-size:clamp(54px,7.7vw,122px);line-height:.96}
       .center-copy{z-index:5}
+      .webgl-ready .center-copy h1{opacity:0!important}
+      .center-copy p{display:none}
+      .center-copy h1{text-shadow:none}
+      a:focus-visible{outline:2px solid #dcff61;outline-offset:7px}
+      .fallback-notice{top:auto;bottom:24px;transform:translateX(-50%)}
       .center-copy p{max-width:480px}
       #webgl{z-index:6;pointer-events:none}
       #webgl canvas{width:100%;height:100%;display:block}
-      @media(max-width:700px){.pixel-label{top:91px;font-size:8px}.center-copy h1{font-size:clamp(39px,11vw,68px)}}
+      @media(max-width:700px){.pixel-label{top:91px;font-size:8px}.center-copy h1{font-size:clamp(48px,15.8vw,96px)}}
     </style>
   </head>
   <body>
@@ -46,7 +52,7 @@
           <div class="sticky-stage">
             <div class="stage-vignette"></div>
             <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-            <div id="webgl" aria-hidden="true"></div><div class="pixel-label">SCROLL TO PIXELATE • DISPERSE • MORPH</div>
+            <div id="webgl" aria-hidden="true"></div><div class="pixel-label">SCROLL TO TRANSFORM</div>
             <div class="stage-grid" aria-hidden="true"></div>
             <div class="corner-marker top-left" aria-hidden="true">+</div>
             <div class="corner-marker top-right" aria-hidden="true">+</div>
@@ -78,7 +84,7 @@
         <section class="about" id="about">
           <div class="about-top"><span class="section-kicker"><span class="status-dot"></span> UNDER THE HOOD</span><span>001 — 003</span></div>
           <h2>THE SCROLL IS<br/><em>THE TIMELINE.</em></h2>
-          <p class="about-lead">Tento prototyp používá skutečné GPU částice. Výchozí a cílové tvary vznikají vzorkováním textu, mezistav tvoří barevné trojrozměrné mračno. ScrollTrigger řídí uniformy shaderu; Lenis vyhlazuje posun stránky.</p>
+          <p class="about-lead">Jeden nadpis. Jedna souvislá proměna. Přejdi od ostré typografie přes jednotlivé pixely až k nové kompozici. Každý krok se řídí tvým scrollováním — dopředu i zpět.</p>
           <div class="stack-grid">
             <article><span class="stack-index">01 / RENDER</span><h3>Three.js + GLSL</h3><p>BufferGeometry, vlastní vertex/fragment shader a GPU interpolace pozic.</p></article>
             <article><span class="stack-index">02 / ANIMATE</span><h3>GSAP ScrollTrigger</h3><p>Obousměrné scrubbování transformace podle skutečné pozice scrollování.</p></article>
